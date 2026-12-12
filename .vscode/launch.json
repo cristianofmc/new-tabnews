@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Next: server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "postDebugTask": "services:stop"
+    },
+    {
+      "name": "Next: browser",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Tests (npm test)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm test",
+      "postDebugTask": "services:stop"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Next: full stack",
+      "configurations": ["Next: server", "Next: browser"],
+      "stopAll": true
+    }
+  ]
+}
