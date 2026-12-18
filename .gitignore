@@ -16,6 +16,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 bun-debug.log*
+*.log
 
 # OS / Editor files
 .DS_Store
@@ -24,3 +25,4 @@ Thumbs.db
 # caches
 .cache/
 .next.cache/
+
