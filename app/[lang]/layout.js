@@ -12,6 +12,7 @@ import styles from "./layout.module.css";
 const DESCRIPTIONS = new Map([
   [
     "pt",
+    // cspell:disable-next-line
     "Tecnologia, programação, qualidade de software, inovação, inteligência artificial (IA) e superinteligência (SI).",
   ],
   [
