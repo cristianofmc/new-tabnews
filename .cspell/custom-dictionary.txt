@@ -1,17 +1,27 @@
 # Custom Dictionary Words
+apos
 casejimmyfivecase
 commitlint
 Cristiano
 datname
+describedby
 esbenp
 husky
+inovação
+inteligência
 jimmyfive
 mailcatcher
+maru
 pg_isready
 pgmigrations
 prettier
+programação
+qualidade
 returntocorp
 semgrep
+superinteligência
 tabnews
+Tecnologia
 timestamptz
 Vitest
+Wordmark

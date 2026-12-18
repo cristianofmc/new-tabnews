@@ -1,0 +1,112 @@
+.header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerContent {
+  max-width: var(--layout-max-width);
+  padding: 0.75rem var(--layout-gutter);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem 1.25rem;
+  margin-inline: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-band);
+  text-decoration: none;
+}
+
+.mascot {
+  height: 2.75rem;
+  width: auto;
+}
+
+.wordmark {
+  height: 1.25rem;
+  width: auto;
+}
+
+.navList {
+  display: flex;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.navList a {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  /* Bottom: 3px + 2px, so it matches a tag with its 3px band. */
+  padding: 0.1875rem 0.75rem 0.3125rem;
+  border-radius: 3px;
+  text-decoration: none;
+  display: block;
+}
+
+.navList a:focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid var(--color-1-light);
+}
+
+.navList a[aria-current="page"] {
+  background: var(--color-band);
+  color: var(--color-on-band);
+  border-color: var(--color-band);
+}
+
+.search {
+  margin-left: auto;
+  display: flex;
+  font-size: 0.8125rem;
+}
+
+.search input {
+  width: 9.375rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-band);
+  border-radius: 3px 0 0 3px;
+  background: var(--color-surface);
+  border-right: none;
+}
+
+.search button {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-band);
+  border-radius: 0 3px 3px 0;
+  background: var(--color-band);
+  color: var(--color-on-band);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search input:focus {
+  outline: 3px solid var(--color-1-light);
+}
+
+.search button:focus-visible {
+  outline: 3px solid var(--color-1-light);
+}
+
+.headerDescription {
+  margin-top: 0.5625rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+@media (width < 40rem) {
+  .search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+}

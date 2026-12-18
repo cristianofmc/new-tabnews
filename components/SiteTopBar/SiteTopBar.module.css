@@ -1,0 +1,24 @@
+.topBar {
+  background: var(--color-band);
+  color: var(--color-on-band);
+}
+
+.topBarContent {
+  font-size: 0.75rem;
+  padding: 0.3125rem var(--layout-gutter);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  max-width: var(--layout-max-width);
+  align-items: center;
+  margin-inline: auto;
+}
+
+.seasonTopBar {
+  text-transform: capitalize;
+}
+
+.topBarBolderText {
+  font-weight: 700;
+}
