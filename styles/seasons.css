@@ -1,0 +1,25 @@
+/* Default when no season matches, and summer itself. */
+:root,
+:root[data-season="summer"] {
+  --color-band: #26407a;
+  --color-1: #3e62ad;
+  --color-1-light: #a9b9e0;
+}
+
+:root[data-season="autumn"] {
+  --color-band: #3b2a3f;
+  --color-1: #5654a2;
+  --color-1-light: #c3bedc;
+}
+
+:root[data-season="winter"] {
+  --color-band: #22303c;
+  --color-1: #165e83;
+  --color-1-light: #e8ecef;
+}
+
+:root[data-season="spring"] {
+  --color-band: #3b3558;
+  --color-1: #7a5fa6;
+  --color-1-light: #c9b8e0;
+}

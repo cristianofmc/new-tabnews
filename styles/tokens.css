@@ -1,0 +1,24 @@
+:root {
+  --color-on-band: #ffffff;
+  --color-bg: #fbfaf5;
+  --color-text: #2a2a2a;
+  --color-muted: #5e6470;
+  --color-surface: #ffffff;
+  --color-border: #e3e5ea;
+  --color-subtle: #f4f5f8;
+  --color-border-strong: #d5d8de;
+  --color-input-border: #b9bdc6;
+  --color-bg-alt: #f3f3ee;
+
+  --font-display: var(--font-zen-maru), sans-serif;
+  --font-ui: var(--font-biz-ud), sans-serif;
+
+  --layout-max-width: 75rem;
+  --layout-gutter: 1.25rem;
+}
+
+@media (width < 40rem) {
+  :root {
+    --layout-gutter: 0.75rem;
+  }
+}
