@@ -85,11 +85,14 @@ export default defineConfig([
     plugins: { markdown },
     extends: ["markdown/recommended"],
   },
-
   {
     files: ["**/*.css"],
+    language: "css/css",
     plugins: { css },
     extends: ["css/recommended"],
+    rules: {
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+    },
   },
 
   prettier,

@@ -1,12 +1,15 @@
 # Custom Dictionary Words
+apos
 casejimmyfivecase
 commitlint
 Cristiano
 datname
+describedby
 esbenp
 husky
 jimmyfive
 mailcatcher
+maru
 pg_isready
 pgmigrations
 prettier
@@ -15,3 +18,4 @@ semgrep
 tabnews
 timestamptz
 Vitest
+Wordmark

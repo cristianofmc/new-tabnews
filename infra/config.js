@@ -9,7 +9,7 @@ function getOrigin() {
 }
 
 function getAppName() {
-  return process.env.APP_NAME || "Cristiano Felipe Connection";
+  return process.env.APP_NAME || "CRTalks";
 }
 
 function getContactEmail() {
@@ -20,6 +20,8 @@ const config = {
   origin: getOrigin(),
   appName: getAppName(),
   appEmail: getContactEmail(),
+  locales: ["pt", "en"],
+  defaultLocale: "pt",
 };
 
 export default config;

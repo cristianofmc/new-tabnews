@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "services:stop",
+      "type": "npm",
+      "script": "services:stop",
+      "problemMatcher": []
+    }
+  ]
+}
