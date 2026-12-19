@@ -6,6 +6,10 @@ import Link from "next/link";
 import config from "#infra/config.js";
 import styles from "./page.module.css";
 
+export const metadata = {
+  title: { absolute: `Sign up · ${config.appName}` },
+};
+
 export default function SignUp() {
   const { lang } = useParams();
   const router = useRouter();
