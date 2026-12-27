@@ -49,9 +49,7 @@ describe("E2E registration happy path", () => {
     expect(lastEmail.recipients[0]).toBe("<newjimmyfive@host.testemail>");
     expect(lastEmail.subject).toBe("Please activate your account.");
     expect(lastEmail.text).toContain("new_jimmy_five");
-    expect(lastEmail.text).toContain(
-      `${config.origin}/sign_up/activate/${token}`,
-    );
+    expect(lastEmail.text).toContain(`${config.origin}/activate/${token}`);
 
     const validTokenObject = await activation.findOneValidTokenById(token);
     expect(token).toBe(validTokenObject.id);
