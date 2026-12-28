@@ -20,6 +20,11 @@ async function findOneValidTokenById(tokenId) {
   return validToken;
 }
 
+async function findOneTokenById(tokenId) {
+  const selectedToken = await activationRepository.selectToken(tokenId);
+  return selectedToken;
+}
+
 async function markTokenAsUsed(activationTokenId) {
   const expiresAt = new Date(Date.now());
   const usedActivationToken = await activationRepository.updateUsedToken(
@@ -55,7 +60,7 @@ async function sendEmailToUser(user, activationToken) {
 Welcome to ${config.appName},
 please access the link below to activate your account:
 
-${config.origin}/sign_up/activate/${activationToken.id}
+${config.origin}/activate/${activationToken.id}
 
 If you did not sign up for an account with ${config.appName}, please ignore this email. No further action is required.
 
@@ -69,6 +74,7 @@ const activation = {
   sendEmailToUser,
   create,
   findOneValidTokenById,
+  findOneTokenById,
   markTokenAsUsed,
   activateUserByUserId,
   EXPIRATION_IN_MILLISECONDS,

@@ -5,6 +5,7 @@ commitlint
 Cristiano
 datname
 describedby
+Didn
 esbenp
 husky
 jimmyfive

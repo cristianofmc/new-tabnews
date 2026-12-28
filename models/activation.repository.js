@@ -46,6 +46,32 @@ async function selectValid(tokenId, expiresAt) {
   return results.rows[0] || null;
 }
 
+async function selectToken(tokenId) {
+  const results = await database.query({
+    text: `
+      SELECT
+        *
+      FROM
+        user_activation_tokens
+      WHERE
+        id = $1
+      LIMIT
+        1
+      ;`,
+    values: [tokenId],
+  });
+
+  if (results.rowCount === 0) {
+    throw new NotFoundError({
+      message:
+        "The activation token provided was not found in the system or has expired.",
+      action: "Please create a new account.",
+    });
+  }
+
+  return results.rows[0] || null;
+}
+
 async function select(userId) {
   const result = await database.query({
     text: `
@@ -100,6 +126,7 @@ const activationRepository = {
   select,
   selectValid,
   updateUsedToken,
+  selectToken,
 };
 
 export default activationRepository;

@@ -11,10 +11,15 @@ beforeAll(async () => {
   await orchestrator.deleteAllEmails();
 });
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe("PATCH /api/v1/activations/:token_id", () => {
   describe("Anonymous user", () => {
     let createdUser;
     let activationToken;
+    let firstActivationBody;
     test("Should create a user and fail to activate when sending an invalid body", async () => {
       const { response: userResponse, body: userBody } =
         await orchestrator.request("/api/v1/users", {
@@ -110,6 +115,7 @@ describe("PATCH /api/v1/activations/:token_id", () => {
       );
 
       expect(response.status).toBe(200);
+      firstActivationBody = body;
 
       expect(body).toEqual({
         id: activationToken,
@@ -143,20 +149,43 @@ describe("PATCH /api/v1/activations/:token_id", () => {
       expect(updatedAt.getTime()).toBe(usedAt.getTime());
     });
 
-    test("Should fail to activate again using the same (already used) token", async () => {
+    test("Should return 200 when using the same (already used) token", async () => {
       const { response, body } = await orchestrator.request(
         `/api/v1/activations/${activationToken}`,
         { method: "PATCH" },
       );
 
-      expect(response.status).toBe(404);
-      expect(body).toEqual({
-        name: "NotFoundError",
-        message:
-          "The activation token provided was not found in the system or has expired.",
-        action: "Please create a new account.",
-        status_code: 404,
+      expect(response.status).toBe(200);
+      expect(body).toEqual(firstActivationBody);
+    });
+
+    test("Should return 200 when using the same (already used) but now expired token", async () => {
+      vi.useFakeTimers({
+        now: new Date(Date.now() - activation.EXPIRATION_IN_MILLISECONDS),
       });
+
+      // Fake timers only affect the test process, not the API server.
+      // The server would see this token as already expired, so it is
+      // created and used here through the model, while it is still valid.
+      const expiredUser = await orchestrator.createUser({
+        username: "expired_test_user_again",
+        email: "expired_again@host.testemail",
+      });
+      const expiredTokenObject = await activation.create(expiredUser.id);
+
+      await activation.activateUserByUserId(expiredUser.id);
+      const usedToken = await activation.markTokenAsUsed(expiredTokenObject.id);
+
+      vi.useRealTimers();
+
+      const { response, body } = await orchestrator.request(
+        `/api/v1/activations/${expiredTokenObject.id}`,
+        { method: "PATCH" },
+      );
+
+      expect(response.status).toBe(200);
+      expect(body.id).toBe(expiredTokenObject.id);
+      expect(body.used_at).toBe(usedToken.used_at.toISOString());
     });
 
     test("Should fail to activate again", async () => {

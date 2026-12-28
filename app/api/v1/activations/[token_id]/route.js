@@ -5,8 +5,12 @@ import { requireSchema } from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import authorization from "#models/authorization.js";
 
-const { markTokenAsUsed, activateUserByUserId, findOneValidTokenById } =
-  activation;
+const {
+  markTokenAsUsed,
+  activateUserByUserId,
+  findOneTokenById,
+  findOneValidTokenById,
+} = activation;
 
 const endpoint = createEndpoint();
 
@@ -20,6 +24,20 @@ endpoint.patch(
 async function patchHandler(context) {
   const userTryingToPatch = context.get("user");
   const activationTokenId = context.req.param("token_id");
+
+  const activationToken = await findOneTokenById(activationTokenId);
+
+  if (activationToken.used_at !== null) {
+    return context.json(
+      authorization.filterOutput(
+        userTryingToPatch,
+        "read:activation_token",
+        activationToken,
+      ),
+      200,
+    );
+  }
+
   const userToActivate = await findOneValidTokenById(activationTokenId);
   await activateUserByUserId(userToActivate.user_id);
   const usedActivationToken = await markTokenAsUsed(activationTokenId);
