@@ -80,6 +80,23 @@ describe("PATCH /api/v1/activations/:token_id", () => {
       });
     });
 
+    test("Should fail to activate using an invalid format token", async () => {
+      const invalidToken = "abc";
+
+      const { response, body } = await orchestrator.request(
+        `/api/v1/activations/${invalidToken}`,
+        { method: "PATCH" },
+      );
+
+      expect(response.status).toBe(400);
+      expect(body).toEqual({
+        name: "ValidationError",
+        action: "Please verify the token sent via email and try again.",
+        message: "The token provided is not valid.",
+        status_code: 400,
+      });
+    });
+
     test("Should fail to activate when the token is expired", async () => {
       vi.useFakeTimers({
         now: new Date(Date.now() - activation.EXPIRATION_IN_MILLISECONDS),

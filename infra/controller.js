@@ -26,7 +26,7 @@ function clearSessionCookie(context) {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "Strict",
-    maxAge: -1,
+    maxAge: 0,
     partitioned: process.env.NODE_ENV === "production",
   });
 }

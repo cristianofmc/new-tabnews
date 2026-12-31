@@ -133,6 +133,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         name: "ValidationError",
         message: "The email format is invalid.",
         action: "Please provide a valid email address.",
+        key: "email",
         status_code: 400,
       });
     });
@@ -155,6 +156,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         message: "The username provided is invalid.",
         action:
           "Please ensure that the username is between 3 and 30 characters, contains only letters, numbers or underscores, does not start or end with underscores, and does not have two consecutive underscores.",
+        key: "username",
         status_code: 400,
       });
     });
@@ -188,6 +190,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         name: "ValidationError",
         message: "The email address provided is already registered.",
         action: "Please try again with a different email.",
+        key: "email",
         status_code: 400,
       });
     });
@@ -217,6 +220,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         name: "ValidationError",
         message: "The username provided is already registered.",
         action: "Please try again with a different username.",
+        key: "username",
         status_code: 400,
       });
     });
@@ -278,6 +282,38 @@ describe("PATCH /api/v1/users/[username]", () => {
         message: "The password provided is too weak.",
         action:
           "Please provide a password with at least 8 characters, including at least one number and one special character.",
+        key: "password",
+        status_code: 400,
+      });
+    });
+
+    test("should not update the password to the current password", async () => {
+      const created_user = await orchestrator.createActivatedUser({
+        password: "1first_Password",
+      });
+      const sessionObject = await orchestrator.createSession(created_user.id);
+
+      const { response, body } = await orchestrator.request(
+        `/api/v1/users/${created_user.username}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Cookie: `${session.COOKIE_NAME}=${sessionObject.token}`,
+          },
+          body: JSON.stringify({
+            password: `1first_Password`,
+          }),
+        },
+      );
+
+      expect(response.status).toBe(400);
+
+      expect(body).toEqual({
+        name: "ValidationError",
+        message: "The new password cannot be the same as the current password.",
+        key: "password",
+        action: "Please choose a different password to enhance your security.",
         status_code: 400,
       });
     });

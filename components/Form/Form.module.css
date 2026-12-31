@@ -60,3 +60,9 @@
   outline: 3px solid var(--color-1-light);
   outline-offset: 2px;
 }
+
+.error {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  margin: 0;
+}

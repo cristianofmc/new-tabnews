@@ -59,6 +59,17 @@ describe("DELETE /api/v1/sessions", () => {
         action: "Please check if this user is logged in and try again.",
         status_code: 401,
       });
+
+      const parsedSetCookie = setCookieParsers(response, { map: true });
+
+      expect(parsedSetCookie[session.COOKIE_NAME]).toEqual({
+        name: session.COOKIE_NAME,
+        value: "invalid",
+        path: "/",
+        httpOnly: true,
+        sameSite: "Strict",
+        maxAge: 0,
+      });
     });
 
     test("should delete valid session", async () => {
@@ -109,6 +120,7 @@ describe("DELETE /api/v1/sessions", () => {
         path: "/",
         httpOnly: true,
         sameSite: "Strict",
+        maxAge: 0,
       });
 
       const { response: doubleCheckResponse, body: doubleCheckBody } =

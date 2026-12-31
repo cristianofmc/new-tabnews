@@ -1,7 +1,10 @@
 import { handle } from "hono/vercel";
 import { createEndpoint } from "#infra/endpoint.js";
 import activation from "#models/activation.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import {
+  requireParamsSchema,
+  requireBodySchema,
+} from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import authorization from "#models/authorization.js";
 
@@ -16,7 +19,10 @@ const endpoint = createEndpoint();
 
 endpoint.patch(
   "/api/v1/activations/:token_id",
-  requireSchema({}),
+  requireBodySchema({}),
+  requireParamsSchema({
+    token_id: { type: "UUID", required: true },
+  }),
   canRequest("read:activation_token"),
   patchHandler,
 );

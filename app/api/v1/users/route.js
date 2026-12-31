@@ -2,7 +2,7 @@ import { handle } from "hono/vercel";
 import { createEndpoint } from "#infra/endpoint.js";
 import user from "#models/user.js";
 import activation from "#models/activation.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import authorization from "#models/authorization.js";
 
@@ -16,7 +16,7 @@ const userCreationSchema = {
 
 endpoint.post(
   "*",
-  requireSchema(userCreationSchema),
+  requireBodySchema(userCreationSchema),
   canRequest("create:user"),
   postHandler,
 );

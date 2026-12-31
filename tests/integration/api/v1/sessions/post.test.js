@@ -5,6 +5,8 @@ import setCookieParsers from "set-cookie-parser";
 
 beforeAll(async () => {
   await orchestrator.waitForAllServices();
+  await orchestrator.cleanDatabase();
+  await orchestrator.runPendingMigrations();
 });
 
 describe("POST /api/v1/sessions", () => {
@@ -91,6 +93,35 @@ describe("POST /api/v1/sessions", () => {
         message: "Incorrect authentication data.",
         action: "Please verify that the submitted data is correct.",
         status_code: 401,
+      });
+    });
+
+    test("should not create session for a non-activated user", async () => {
+      const newUser = await orchestrator.createUser({
+        password: "!23NoMad",
+      });
+
+      const { response, body } = await orchestrator.request(
+        "/api/v1/sessions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: newUser.email,
+            password: "!23NoMad",
+          }),
+        },
+      );
+
+      expect(response.status).toBe(403);
+
+      expect(body).toEqual({
+        name: "ForbiddenError",
+        message: "You do not have permission to log in.",
+        action: "Please contact support if you believe this is an error.",
+        status_code: 403,
       });
     });
 

@@ -1,7 +1,7 @@
 import { handle } from "hono/vercel";
 import { createEndpoint } from "#infra/endpoint.js";
 import user from "#models/user.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import authorization from "#models/authorization.js";
 import { ForbiddenError } from "#infra/errors.js";
@@ -17,7 +17,7 @@ const updateSchema = {
 endpoint.get("/api/v1/users/:username", getHandler);
 endpoint.patch(
   "/api/v1/users/:username",
-  requireSchema(updateSchema),
+  requireBodySchema(updateSchema),
   canRequest("update:user"),
   patchHandler,
 );

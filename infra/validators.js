@@ -1,4 +1,5 @@
 import { ValidationError } from "#infra/errors.js";
+import { validate as uuidValidate } from "uuid";
 
 function checkEmptyPayload(providedFields, allowedFields) {
   if (providedFields.length === 0) {
@@ -49,6 +50,7 @@ function validateNotBlank(value, fieldName) {
     throw new ValidationError({
       message: `The field '${fieldName}' cannot be blank or empty.`,
       action: "Please provide a valid text value.",
+      key: fieldName,
     });
   }
 }
@@ -62,6 +64,7 @@ function validateEmail(email, fieldName = "email") {
     throw new ValidationError({
       message: `The ${fieldName} format is invalid.`,
       action: "Please provide a valid email address.",
+      key: "email",
     });
   }
 }
@@ -76,6 +79,7 @@ function validateUsername(username, fieldName = "username") {
       message: `The ${fieldName} provided is invalid.`,
       action:
         "Please ensure that the username is between 3 and 30 characters, contains only letters, numbers or underscores, does not start or end with underscores, and does not have two consecutive underscores.",
+      key: "username",
     });
   }
 }
@@ -84,12 +88,25 @@ function validatePassword(password, fieldName = "password") {
   if (!password) return;
   validateNotBlank(password, fieldName);
 
-  const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,100}$/;
+  const passwordRegex =
+    /^(?=.*[0-9])(?=.*[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]).{8,100}$/;
   if (!passwordRegex.test(String(password))) {
     throw new ValidationError({
       message: `The ${fieldName} provided is too weak.`,
       action:
         "Please provide a password with at least 8 characters, including at least one number and one special character.",
+      key: "password",
+    });
+  }
+}
+
+function validateUUID(token) {
+  if (!token) return;
+
+  if (!uuidValidate(token)) {
+    throw new ValidationError({
+      message: `The token provided is not valid.`,
+      action: "Please verify the token sent via email and try again.",
     });
   }
 }
@@ -98,6 +115,7 @@ const validationStrategies = new Map([
   ["email", validateEmail],
   ["username", validateUsername],
   ["password", validatePassword],
+  ["UUID", validateUUID],
   ["notEmptyText", validateNotBlank],
 ]);
 
