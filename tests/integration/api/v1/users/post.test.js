@@ -88,6 +88,7 @@ describe("POST /api/v1/users", () => {
         name: "ValidationError",
         message: "The email address provided is already registered.",
         action: "Please try again with a different email.",
+        key: "email",
         status_code: 400,
       });
     });
@@ -125,6 +126,7 @@ describe("POST /api/v1/users", () => {
         name: "ValidationError",
         message: "The username provided is already registered.",
         action: "Please try again with a different username.",
+        key: "username",
         status_code: 400,
       });
     });

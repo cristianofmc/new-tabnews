@@ -4,7 +4,7 @@ import { createEndpoint } from "#infra/endpoint.js";
 import authentication from "#models/authentication.js";
 import session from "#models/session.js";
 import controller from "#infra/controller.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import { ForbiddenError } from "#infra/errors.js";
 import authorization from "#models/authorization.js";
@@ -12,18 +12,18 @@ import authorization from "#models/authorization.js";
 const endpoint = createEndpoint();
 
 const loginSchema = {
-  email: { type: "notEmptyText", required: true },
+  email: { type: "email", required: true },
   password: { type: "notEmptyText", required: true },
 };
 
 endpoint.post(
   "*",
-  requireSchema(loginSchema),
+  requireBodySchema(loginSchema),
   canRequest("create:session"),
   postHandler,
 );
 
-endpoint.delete("*", requireSchema({}), deleteHandler);
+endpoint.delete("*", requireBodySchema({}), deleteHandler);
 
 async function postHandler(context) {
   const userInputValues = context.get("validatedBody");

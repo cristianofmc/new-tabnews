@@ -1,16 +1,21 @@
 import { handle } from "hono/vercel";
 import { createEndpoint } from "#infra/endpoint.js";
 import migrator from "#models/migrator.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
 import authorization from "#models/authorization.js";
 
 const endpoint = createEndpoint();
 
-endpoint.get("*", requireSchema({}), canRequest("read:migration"), getHandler);
+endpoint.get(
+  "*",
+  requireBodySchema({}),
+  canRequest("read:migration"),
+  getHandler,
+);
 endpoint.post(
   "*",
-  requireSchema({}),
+  requireBodySchema({}),
   canRequest("create:migration"),
   postHandler,
 );

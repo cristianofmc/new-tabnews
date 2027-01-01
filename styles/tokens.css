@@ -9,6 +9,7 @@
   --color-border-strong: #d5d8de;
   --color-input-border: #b9bdc6;
   --color-bg-alt: #f3f3ee;
+  --color-error: #b3261e;
 
   --font-display: var(--font-zen-maru), sans-serif;
   --font-ui: var(--font-biz-ud), sans-serif;

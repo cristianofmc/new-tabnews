@@ -1,12 +1,12 @@
 import { handle } from "hono/vercel";
 import database from "#infra/database.js";
 import { createEndpoint } from "#infra/endpoint.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import authorization from "#models/authorization.js";
 
 const endpoint = createEndpoint();
 
-endpoint.get("*", requireSchema({}), getHandler);
+endpoint.get("*", requireBodySchema({}), getHandler);
 
 async function getHandler(context) {
   const userTryingToGet = await context.get("user");

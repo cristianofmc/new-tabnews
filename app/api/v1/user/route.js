@@ -5,12 +5,17 @@ import { getCookie } from "hono/cookie";
 import session from "#models/session.js";
 import controller from "#infra/controller.js";
 import { canRequest } from "#infra/middlewares/authorize.js";
-import { requireSchema } from "#infra/middlewares/validate.js";
+import { requireBodySchema } from "#infra/middlewares/validate.js";
 import authorization from "#models/authorization.js";
 
 const endpoint = createEndpoint();
 
-endpoint.get("*", requireSchema({}), canRequest("read:session"), getHandler);
+endpoint.get(
+  "*",
+  requireBodySchema({}),
+  canRequest("read:session"),
+  getHandler,
+);
 
 async function getHandler(context) {
   const userTryingToGet = await context.get("user");

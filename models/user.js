@@ -43,6 +43,7 @@ async function updateByUsername(currentUsername, updateData) {
       throw new ValidationError({
         message: "The new password cannot be the same as the current password.",
         action: "Please choose a different password to enhance your security.",
+        key: "password",
       });
     }
 
@@ -102,6 +103,7 @@ async function validateUniqueEmail(email) {
     throw new ValidationError({
       message: "The email address provided is already registered.",
       action: "Please try again with a different email.",
+      key: "email",
     });
   }
 }
@@ -113,6 +115,7 @@ async function validateUniqueUsername(username) {
     throw new ValidationError({
       message: "The username provided is already registered.",
       action: "Please try again with a different username.",
+      key: "username",
     });
   }
 }

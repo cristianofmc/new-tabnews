@@ -41,13 +41,14 @@ export class ServiceError extends Error {
 }
 
 export class ValidationError extends Error {
-  constructor({ cause, message, action }) {
+  constructor({ cause, message, action, key }) {
     super(message || "A validation error occurred.", {
       cause,
     });
     this.name = "ValidationError";
     this.action = action || "Please update the submitted data or try again.";
     this.statusCode = 400;
+    this.key = key;
   }
 
   toJSON() {
@@ -55,6 +56,7 @@ export class ValidationError extends Error {
       name: this.name,
       message: this.message,
       action: this.action,
+      key: this.key,
       status_code: this.statusCode,
     };
   }

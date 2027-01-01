@@ -1,0 +1,11 @@
+import styles from "./LoadingDots.module.css";
+
+export default function LoadingDots() {
+  return (
+    <span className={styles.dots} aria-hidden="true">
+      <span>.</span>
+      <span>.</span>
+      <span>.</span>
+    </span>
+  );
+}

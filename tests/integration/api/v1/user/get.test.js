@@ -152,6 +152,17 @@ describe("GET /api/v1/user", () => {
         action: "Please check if this user is logged in and try again.",
         status_code: 401,
       });
+
+      const parsedSetCookie = setCookieParsers(response, { map: true });
+
+      expect(parsedSetCookie[session.COOKIE_NAME]).toEqual({
+        name: session.COOKIE_NAME,
+        value: "invalid",
+        maxAge: 0,
+        path: "/",
+        httpOnly: true,
+        sameSite: "Strict",
+      });
     });
 
     test("Should not receive a valid session after the expiration date", async () => {
@@ -176,6 +187,17 @@ describe("GET /api/v1/user", () => {
         message: "The user does not have an active session.",
         action: "Please check if this user is logged in and try again.",
         status_code: 401,
+      });
+
+      const parsedSetCookie = setCookieParsers(response, { map: true });
+
+      expect(parsedSetCookie[session.COOKIE_NAME]).toEqual({
+        name: session.COOKIE_NAME,
+        value: "invalid",
+        maxAge: 0,
+        path: "/",
+        httpOnly: true,
+        sameSite: "Strict",
       });
     });
   });
