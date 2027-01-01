@@ -12,7 +12,7 @@ import authorization from "#models/authorization.js";
 const endpoint = createEndpoint();
 
 const loginSchema = {
-  email: { type: "notEmptyText", required: true },
+  email: { type: "email", required: true },
   password: { type: "notEmptyText", required: true },
 };
 

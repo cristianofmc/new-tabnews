@@ -22,10 +22,9 @@
   animation-delay: 0.4s;
 }
 
-/* @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .dots span {
     animation: none;
     opacity: 1;
   }
 }
- */

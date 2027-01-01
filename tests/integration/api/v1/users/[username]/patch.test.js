@@ -529,7 +529,7 @@ describe("PATCH /api/v1/users/[username]", () => {
         },
       );
 
-      expect(response.status).toBe(200);
+      expect(response.status, JSON.stringify(body)).toBe(200);
       expect(body).toEqual({
         id: defaultUser.id,
         username: `${defaultUser.username}_jimmy_five`,
